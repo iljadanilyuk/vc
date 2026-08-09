@@ -1,0 +1,11 @@
+# Default deny: only the reviewed public distribution is eligible for Git.
+*
+
+!/.gitignore
+!/README.md
+!/SECURITY.md
+!/apps_script/
+!/apps_script/Code.gs
+!/apps_script/appsscript.json
+!/tests/
+!/tests/run-tests.mjs
