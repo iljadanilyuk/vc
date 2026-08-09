@@ -86,7 +86,7 @@ const BILLING = Object.freeze({
   INVOICE_PLACEHOLDERS: [
     '{{SELLER_NAME}}', '{{SELLER_UNP}}', '{{SELLER_ADDRESS}}', '{{SELLER_BANK}}',
     '{{SELLER_ACCOUNT}}', '{{SELLER_BIC}}', '{{NUMBER}}', '{{DOC_DATE}}',
-    '{{CONTRACT_NUMBER}}', '{{CONTRACT_DATE}}', '{{PERIOD}}', '{{CLIENT_NAME}}',
+    '{{CONTRACT_NUMBER}}', '{{CONTRACT_DATE}}', '{{CLIENT_NAME}}',
     '{{CLIENT_UNP}}', '{{CLIENT_ADDRESS}}', '{{CLIENT_ACCOUNT}}', '{{CLIENT_BANK}}',
     '{{ITEM1_NAME}}', '{{ITEM1_UNIT}}', '{{ITEM1_QTY}}', '{{ITEM1_PRICE}}',
     '{{ITEM1_TOTAL}}', '{{ITEM2_NAME}}', '{{ITEM2_UNIT}}', '{{ITEM2_QTY}}',
@@ -96,7 +96,7 @@ const BILLING = Object.freeze({
   ACT_PLACEHOLDERS: [
     '{{SELLER_NAME}}', '{{SELLER_UNP}}', '{{SELLER_ADDRESS}}', '{{SELLER_BANK}}',
     '{{SELLER_ACCOUNT}}', '{{SELLER_BIC}}', '{{NUMBER}}', '{{DOC_DATE}}',
-    '{{CONTRACT_NUMBER}}', '{{CONTRACT_DATE}}', '{{PERIOD}}', '{{CLIENT_NAME}}',
+    '{{CONTRACT_NUMBER}}', '{{CONTRACT_DATE}}', '{{CLIENT_NAME}}',
     '{{CLIENT_UNP}}', '{{CLIENT_ADDRESS}}', '{{CLIENT_ACCOUNT}}', '{{CLIENT_BANK}}',
     '{{ITEM1_NAME}}', '{{ITEM1_UNIT}}', '{{ITEM1_QTY}}', '{{ITEM1_PRICE}}',
     '{{ITEM1_TOTAL}}', '{{ITEM2_NAME}}', '{{ITEM2_UNIT}}', '{{ITEM2_QTY}}',

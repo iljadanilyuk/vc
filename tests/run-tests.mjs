@@ -164,6 +164,33 @@ test('next number never goes backwards', () => {
   assert.equal(call('reconcileNextNumber_', 'bad', 8), 9);
 });
 
+test('single-item generation removes the complete optional service row', () => {
+  const rows = [
+    '№ | Наименование | Цена',
+    '1 | {{ITEM1_NAME}} | {{ITEM1_PRICE}} | {{ITEM1_TOTAL}}',
+    '2 | {{ITEM2_NAME}} | {{ITEM2_UNIT}} | {{ITEM2_QTY}} | {{ITEM2_PRICE}} | {{ITEM2_TOTAL}}',
+    'Итого | {{TOTAL}}',
+  ];
+  let removed = '';
+  const serviceTable = {
+    getNumRows() { return rows.length; },
+    getRow(index) { return { getText() { return rows[index]; } }; },
+    removeRow(index) { removed = rows.splice(index, 1)[0]; },
+  };
+  const unrelatedTable = {
+    getNumRows() { return 1; },
+    getRow() { return { getText() { return 'Реквизиты без маркеров'; } }; },
+    removeRow() { assert.fail('must not touch unrelated tables'); },
+  };
+
+  call('removeTableRowContaining_', { getTables() { return [unrelatedTable, serviceTable]; } }, '{{ITEM2_NAME}}');
+
+  assert.match(removed, /\{\{ITEM2_NAME\}\}/);
+  assert.equal(rows.length, 3);
+  assert.doesNotMatch(rows.join('\n'), /\{\{ITEM2_(?:NAME|UNIT|QTY|PRICE|TOTAL)\}\}/);
+  assert.match(rows[2], /\{\{TOTAL\}\}/, 'the total row must remain intact');
+});
+
 test('Telegram selection blocks sent, unready and uncertain rows', () => {
   const ready = 'ГОТОВО';
   assert.equal(call('shouldSendDocumentRow_', makeRow(ready, 'ОЖИДАЕТ'), false), true);
